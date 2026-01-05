@@ -1,0 +1,142 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #f2f2f2;
+    font-family: "Gabarito", sans-serif; /* letra muy buena para titulos  */ 
+    display: flex;
+    justify-content: center;
+    background-image: url(../imagenes/v2osk-Ovn1hyBge38-unsplash.jpg);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden; /* para quitar el scroll en la pagina */ 
+    
+
+    &::after{
+        content: '';
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.6); /* el ultimo 0.5 es para q se vea brillosa  */ 
+        position: absolute;
+        top: 0;
+        left: 0;
+        backdrop-filter: blur(9px); /* el blur es la opacidad de la foto en el fonde  */ 
+        z-index: -1; /*para mandarla a la parte de atras */ 
+    } 
+}
+
+.grid{
+    width: 90%;
+    max-width: 1000px;
+    /* background: #ccc;  es como un gris */
+    margin-top: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* tenemos 3 columnas y cada una ocupa un frame */ 
+    grid-template-rows: auto 1fr auto;
+    gap: 20px; 
+    min-height: 90vh; /* altura de la pantalla */ 
+
+}
+
+.header{
+    grid-column: 1/-1;
+    margin-top: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* para usar esto debe tener el display flex activado */ 
+    gap: 20px;
+    background: linear-gradient(to right,#00524d, #48a89a);
+    border-radius: 5px;
+
+    .logo{
+        font-size: 50px;
+        color: #f2f2f2;
+    }
+
+    .nav{ /* se pone el display flex al contenedor y no a los hijos q estan abajo */
+        display: flex;
+        gap: 20px;
+
+        a{
+        text-decoration: none;
+        color: #f2f2f2;
+    }
+}
+
+}
+
+.contenedor{
+    background: #fff;
+    grid-column: 1 / span 2;
+    color: #000;
+    border-radius: 10px;
+    padding: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start; /* se corre el boton para que quede en la izquierda del todo */ 
+
+    
+
+    p{
+        line-height: 30px;
+    }
+
+    .boton{
+        display: inline-block; /* para poder usar padin en el */ 
+        padding: 15px;
+        margin-top: 10px;
+        background: #00524d;
+        color: #f2f2f2;
+        text-decoration: none;
+        border-radius: 5px;
+        
+    }
+  
+}
+
+.aside{
+    background: linear-gradient(45deg,#00524d, #48a89a);
+    color: #f2f2f2;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center; /* alineación vertical */ 
+    justify-content: center; /* horizontal */ 
+
+}
+
+.widgets{
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    .widget{
+        background: #2a7b6f;
+        color: #f2f2f2;
+        min-height: 100px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+    }
+  
+   
+}
+
+.footer{
+    grid-column: 1 /-1;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #7a7979; /* para que se vea como un poco trasparente la letra */ 
+}
