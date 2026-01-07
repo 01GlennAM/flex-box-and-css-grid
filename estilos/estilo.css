@@ -9,7 +9,7 @@ body{
     font-family: "Gabarito", sans-serif; /* letra muy buena para titulos  */ 
     display: flex;
     justify-content: center;
-    background-image: url(../imagenes/v2osk-Ovn1hyBge38-unsplash.jpg);
+    background-image: url(../imagenes/hoja-nieve.jpg);
     background-size: cover;
     background-position: center;
     overflow: hidden; /* para quitar el scroll en la pagina */ 
@@ -23,7 +23,7 @@ body{
         position: absolute;
         top: 0;
         left: 0;
-        backdrop-filter: blur(9px); /* el blur es la opacidad de la foto en el fonde  */ 
+        backdrop-filter: blur(7px); /* el blur es la opacidad de la foto en el fonde  */ 
         z-index: -1; /*para mandarla a la parte de atras */ 
     } 
 }
@@ -65,7 +65,25 @@ body{
         text-decoration: none;
         color: #f2f2f2;
     }
+
+   
 }
+
+     @media screen and (max-width: 500px ) {
+        &{
+            flex-direction: column;
+
+        }
+
+        .logo{
+            font-size: 30px;
+        }
+
+        .nav{
+            font-size: 14px;
+        }
+        
+    }
 
 }
 
@@ -75,26 +93,65 @@ body{
     color: #000;
     border-radius: 10px;
     padding: 20px;
-    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
     align-items: flex-start; /* se corre el boton para que quede en la izquierda del todo */ 
-
-    
 
     p{
         line-height: 30px;
     }
 
     .boton{
-        display: inline-block; /* para poder usar padin en el */ 
+        display: inline-block; /* para poder usar paddin en el boton ( a ) */ 
         padding: 15px;
         margin-top: 10px;
         background: #00524d;
         color: #f2f2f2;
         text-decoration: none;
         border-radius: 5px;
+        
+    }
+    @media screen and (max-width: 750px ) {
+        &{
+            padding: 10px;
+            gap: 5px;
+            grid-column: 1 /-1;
+            height: 1fr;
+        }
+
+        .boton{
+            font-size: 15px;
+            padding: 10px;
+
+            
+        }
+    }
+
+     @media screen and (max-width: 500px ) {
+        &{
+            padding: 10px;
+            gap: 5px;
+            grid-column: 1 /-1;
+            height: 1fr;
+            align-items: stretch;
+
+            .titulo{
+                font-size: 20px;
+            }
+
+            p{
+                line-height: 16px;
+                font-size: 14px;
+
+            }
+
+            .boton{
+                text-align: center;
+                /* visibility: hidden; otra obción */ 
+            }
+
+        }
         
     }
   
@@ -109,6 +166,13 @@ body{
     align-items: center; /* alineación vertical */ 
     justify-content: center; /* horizontal */ 
 
+    @media screen and (max-width: 750px ) {
+        &{
+        grid-column: 1/-1;
+        min-height: 200px;
+           
+        }
+    }
 }
 
 .widgets{
@@ -126,6 +190,14 @@ body{
         justify-content: center;
         align-items: center;
 
+    }
+
+     @media screen and (max-width: 500px ) {
+        &{
+            display: flex;
+            flex-direction: column;
+           
+        }
     }
   
    
